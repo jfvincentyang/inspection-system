@@ -1,71 +1,118 @@
-# 物业巡查系统
+# 物业巡查管理系统
 
-基于企业微信的物业巡查管理系统 MVP 版本。
+这个目录是一个全新的独立项目骨架，用于承接“物业巡查管理系统”的后续开发，不再和当前知识库 MVP 混在同一个仓库里。
 
-## 功能特性
+## 当前阶段决策
 
-- ✅ 任务模板管理（支持 Excel 导入）
-- ✅ 任务多模板选择
-- ✅ 移动端巡查（逐项检查、拍照上传）
-- ✅ 报告生成与 PDF 导出
-- ✅ 数据统计
+- 一期移动端优先采用安卓 App
+- 二期在合法域名和 HTTPS 条件成熟后，再评估补充微信小程序
+- 后端 API 保持移动端无关，避免未来从 App 切换到小程序时重做业务逻辑
 
-## 技术栈
+## 目录结构
 
-- **前端**: Vue3 + Element Plus + Vite
-- **后端**: Node.js + Express
-- **数据库**: SQLite (better-sqlite3)
-- **部署**: Nginx + systemd
+```text
+inspection/
+  apps/
+    api/           # 后端 API 服务
+    admin-web/     # 管理后台
+    mobile-app/    # 巡查端移动应用（一期安卓优先）
+  packages/
+    contracts/     # 共享接口定义、状态枚举、数据模型
+  docs/
+    architecture.md
+    roadmap.md
+```
 
-## 快速开始
+## 一期目标
 
-### 后端
+1. 巡查模板管理
+2. 巡查计划与任务生成
+3. 现场巡查与问题上报
+4. 整改提报与复查关闭
+5. 统计报表与超期预警
+
+## 当前可运行内容
+
+目前已经提供一版可运行的 API 原型，覆盖：
+
+1. 移动端策略蓝图接口
+2. 登录与按角色返回菜单
+3. 项目、模板、任务、问题列表
+4. 后台新增项目、模板、任务计划
+5. 巡查提交后自动生成问题单
+6. 整改提交
+7. 复查通过/驳回
+
+## 本地运行
 
 ```bash
-cd backend
-npm install
-cp .env.example .env
-# 编辑 .env 配置
-npm start
+npm test
+npm run dev:api
+npm run dev:admin
+npm run dev:mobile
 ```
 
-### 前端
+启动后可访问：
 
-```bash
-cd frontend
-npm install
-npm run build
-# 部署到 Nginx
-```
+- `GET /health`
+- `GET /api/meta/mobile-strategy`
+- `POST /api/mobile/login`
+- `GET /api/mobile/tasks`
+- `POST /api/mobile/inspections/submit`
+- `POST /api/mobile/issues/:id/rectify`
+- `POST /api/mobile/issues/:id/review`
 
-## 配置说明
+后台原型地址：
 
-### 环境变量
+- `http://127.0.0.1:4300`
 
-```env
-# 企业微信配置（可选）
-WECOM_CORP_ID=your_corp_id
-WECOM_AGENT_ID=your_agent_id
-WECOM_SECRET=your_secret
+移动端原型地址：
 
-# 服务器配置
-PORT=3006
-BASE_URL=http://your-domain.com
-```
+- `http://127.0.0.1:4400`
 
-## 部署
+## 当前后台页面
 
-```bash
-# 构建前端
-cd frontend && npm run build
+1. 首页看板
+2. 项目管理
+3. 模板管理
+4. 任务计划
 
-# 部署到 Nginx
-cp -r dist/* /usr/share/nginx/html/inspection/
+## 当前移动端页面
 
-# 启动后端服务
-systemctl start inspection-backend
-```
+1. 登录
+2. 首页待办
+3. 我的任务
+4. 问题台账
+5. 巡查提交
+6. 整改提交
+7. 复查处理
 
-## License
+默认端口：`4100`
 
-MIT
+## 本地账号配置
+
+仓库只提供演示用户名，不保存或预填密码。启动 API 前，请在本机环境变量中为需要使用的角色设置密码：
+
+| 角色 | 用户名 | 环境变量 |
+|------|------|------|
+| 系统管理员 | `admin` | `INSPECTION_ADMIN_PASSWORD` |
+| 品质经理 | `quality.manager` | `INSPECTION_QUALITY_MANAGER_PASSWORD` |
+| 巡查员 | `inspector.chen` | `INSPECTION_INSPECTOR_PASSWORD` |
+| 项目经理 | `project.li` | `INSPECTION_PROJECT_MANAGER_PASSWORD` |
+| 整改责任人 | `rectify.wang` | `INSPECTION_RECTIFICATION_OWNER_PASSWORD` |
+
+不要把实际密码写进代码、README 或提交到 Git。未配置密码的账号会返回 `503`，不会使用默认密码。
+
+## 技术建议
+
+- `apps/api`: NestJS 或 Spring Boot
+- `apps/admin-web`: Vue 3 + Element Plus
+- `apps/mobile-app`: uni-app 或 Flutter
+- `packages/contracts`: TypeScript 类型、接口契约、状态机
+- 数据层: PostgreSQL + Redis + MinIO
+
+## 下一步
+
+1. 在 `apps/api` 初始化服务端工程
+2. 在 `packages/contracts` 固化任务、问题、整改、复查的数据模型
+3. 在 `apps/admin-web` 和 `apps/mobile-app` 按共享契约联调

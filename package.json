@@ -1,0 +1,22 @@
+{
+  "name": "property-inspection-system",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Property inspection management system scaffold",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "node ./apps/api/src/server.js",
+    "start:api": "node ./apps/api/src/server.js",
+    "dev:admin": "node ./apps/admin-web/dev-server.mjs",
+    "dev:mobile": "node ./apps/mobile-app/dev-server.mjs",
+    "lint": "echo \"TODO: add lint tooling\"",
+    "test": "node ./run-tests.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

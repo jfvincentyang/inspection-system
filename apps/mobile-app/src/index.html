@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物业巡查移动端</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="mobile-shell">
+    <section class="phone-frame">
+      <header class="mobile-header">
+        <p class="eyebrow">Inspection Mobile</p>
+        <h1>物业巡查移动端</h1>
+        <p class="mobile-copy">只保留巡查、整改、复查三步，直接复用同一套 DTO 和 API。</p>
+      </header>
+
+      <section class="mobile-card">
+        <label class="field">
+          <span>API 地址</span>
+          <input id="api-base-input" type="text" value="http://127.0.0.1:4100">
+        </label>
+        <form id="mobile-login-form" class="stack-form">
+          <label class="field">
+            <span>用户名</span>
+            <input id="mobile-username-input" type="text" value="inspector.chen">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="mobile-password-input" type="password" autocomplete="current-password" placeholder="输入运行时配置的密码">
+          </label>
+          <button class="primary-button" type="submit">登录移动端</button>
+        </form>
+        <div id="mobile-account-buttons" class="account-strip"></div>
+        <div id="mobile-login-result" class="callout muted">
+          <p>可切换巡查员、整改责任人、品质经理来演示闭环。</p>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>首页待办</h2>
+          <button id="mobile-refresh-button" class="secondary-button" type="button">刷新</button>
+        </div>
+        <div id="mobile-home-panel" class="stack-list"></div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>我的任务</h2>
+        </div>
+        <div id="mobile-tasks-panel" class="stack-list"></div>
+        <div id="mobile-task-detail-panel" class="detail-panel">
+          <p class="empty-state">点击任务卡片可查看模板分组和巡查结果。</p>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>问题台账</h2>
+        </div>
+        <div id="mobile-issues-panel" class="stack-list"></div>
+        <div id="mobile-issue-detail-panel" class="detail-panel">
+          <p class="empty-state">点击问题卡片可查看附件、整改记录和复查记录。</p>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>巡查提交</h2>
+        </div>
+        <form id="inspection-submit-form" class="stack-form">
+          <label class="field">
+            <span>任务</span>
+            <select id="inspection-task-select"></select>
+          </label>
+          <label class="field">
+            <span>异常标题</span>
+            <input id="inspection-title-input" type="text" value="消防通道堆放杂物">
+          </label>
+          <label class="field">
+            <span>异常描述</span>
+            <textarea id="inspection-description-input" rows="3">需要立即清理消防通道杂物。</textarea>
+          </label>
+          <label class="field">
+            <span>现场图片</span>
+            <input id="inspection-photo-input" type="file" accept="image/*" multiple>
+          </label>
+          <div id="inspection-photo-preview" class="photo-preview"></div>
+          <p id="inspection-form-hint" class="helper-text">巡查员登录后，可提交一条带异常的巡查结果。</p>
+          <button class="primary-button" type="submit">提交巡查结果</button>
+        </form>
+        <div id="inspection-submit-result" class="callout muted">
+          <p>这里显示巡查提交结果。</p>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>整改提交</h2>
+        </div>
+        <form id="rectify-form" class="stack-form">
+          <label class="field">
+            <span>问题单</span>
+            <select id="rectify-issue-select"></select>
+          </label>
+          <label class="field">
+            <span>整改说明</span>
+            <textarea id="rectify-description-input" rows="3">已完成现场清理和标识恢复。</textarea>
+          </label>
+          <label class="field">
+            <span>整改图片</span>
+            <input id="rectify-photo-input" type="file" accept="image/*" multiple>
+          </label>
+          <div id="rectify-photo-preview" class="photo-preview"></div>
+          <p id="rectify-form-hint" class="helper-text">整改责任人登录后，可把问题推进到待复查。</p>
+          <button class="primary-button" type="submit">提交整改</button>
+        </form>
+        <div id="rectify-result" class="callout muted">
+          <p>这里显示整改提交结果。</p>
+        </div>
+      </section>
+
+      <section class="mobile-card">
+        <div class="section-head">
+          <h2>复查处理</h2>
+        </div>
+        <form id="review-form" class="stack-form">
+          <label class="field">
+            <span>问题单</span>
+            <select id="review-issue-select"></select>
+          </label>
+          <label class="field">
+            <span>复查结果</span>
+            <select id="review-result-select">
+              <option value="pass">通过</option>
+              <option value="reject">驳回</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>复查意见</span>
+            <textarea id="review-comment-input" rows="3">现场复核通过。</textarea>
+          </label>
+          <p id="review-form-hint" class="helper-text">品质经理登录后，可关闭待复查问题。</p>
+          <button class="primary-button" type="submit">提交复查</button>
+        </form>
+        <div id="review-result" class="callout muted">
+          <p>这里显示复查处理结果。</p>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
