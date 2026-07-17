@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物业巡查后台</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Property Inspection</p>
+        <h1>物业巡查后台</h1>
+        <p class="subtitle">保留最小业务闭环：项目、模板、任务发布、问题台账。</p>
+      </div>
+      <div class="topbar-actions">
+        <label class="field compact-field">
+          <span>API 地址</span>
+          <input id="api-base-input" type="text" value="http://127.0.0.1:4100">
+        </label>
+        <button id="reload-button" class="primary-button" type="button">刷新数据</button>
+      </div>
+    </header>
+
+    <section class="grid two-col">
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>后台登录</h2>
+            <p>账号密码由 API 运行环境配置，页面不会预填或保存密码。</p>
+          </div>
+        </header>
+        <form id="login-form" class="stack-form">
+          <label class="field">
+            <span>用户名</span>
+            <input id="username-input" type="text" value="quality.manager">
+          </label>
+          <label class="field">
+            <span>密码</span>
+            <input id="password-input" type="password" autocomplete="current-password" placeholder="输入运行时配置的密码">
+          </label>
+          <button class="primary-button" type="submit">登录后台</button>
+        </form>
+        <div id="login-result" class="callout muted">
+          <p>尚未登录。</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>系统状态</h2>
+            <p>只保留当前试点最关心的总览，方便我们快速判断链路是否正常。</p>
+          </div>
+        </header>
+        <div class="status-box">
+          <p class="status-label">联调状态</p>
+          <strong id="connection-status">待连接</strong>
+          <span id="connection-detail">请先启动本地 API 服务</span>
+        </div>
+        <div id="summary-cards" class="stats-grid compact-stats"></div>
+      </article>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>项目管理</h2>
+            <p>录入项目、区域和负责人，作为任务和问题的归属基础。</p>
+          </div>
+        </header>
+        <form id="project-form" class="stack-form">
+          <label class="field">
+            <span>项目名称</span>
+            <input id="project-name-input" type="text" placeholder="例如：嘉丰花园二期">
+          </label>
+          <label class="field">
+            <span>项目编码</span>
+            <input id="project-code-input" type="text" placeholder="例如：JF-HQ-02">
+          </label>
+          <label class="field">
+            <span>所在城市</span>
+            <input id="project-region-input" type="text" placeholder="例如：上海">
+          </label>
+          <label class="field">
+            <span>负责人</span>
+            <input id="project-manager-input" type="text" placeholder="例如：李项目">
+          </label>
+          <label class="field">
+            <span>区域点位</span>
+            <input id="project-areas-input" type="text" placeholder="用中文逗号分隔，例如：大堂，电梯厅，垃圾房">
+          </label>
+          <button class="primary-button" type="submit">创建项目</button>
+        </form>
+        <div id="project-result" class="callout muted">
+          <p>这里显示项目操作结果。</p>
+        </div>
+        <div id="projects-panel" class="stack-list"></div>
+      </article>
+
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>模板管理</h2>
+            <p>一期先做单分组模板，够用就好，后面再扩展复杂评分。</p>
+          </div>
+        </header>
+        <form id="template-form" class="stack-form">
+          <label class="field">
+            <span>模板名称</span>
+            <input id="template-name-input" type="text" placeholder="例如：消防专项巡查">
+          </label>
+          <label class="field">
+            <span>版本</span>
+            <input id="template-version-input" type="text" value="v1">
+          </label>
+          <label class="field">
+            <span>分组名称</span>
+            <input id="template-group-input" type="text" placeholder="例如：消防设施">
+          </label>
+          <label class="field">
+            <span>检查项</span>
+            <input id="template-items-input" type="text" placeholder="用中文逗号分隔，例如：灭火器压力正常，消防通道畅通">
+          </label>
+          <button class="primary-button" type="submit">创建模板</button>
+        </form>
+        <div id="template-result" class="callout muted">
+          <p>这里显示模板操作结果。</p>
+        </div>
+        <div id="templates-panel" class="stack-list"></div>
+      </article>
+    </section>
+
+    <section class="grid two-col">
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>任务发布</h2>
+            <p>只保留项目、模板、巡查员、计划日期四个核心字段。</p>
+          </div>
+        </header>
+        <form id="plan-form" class="stack-form">
+          <label class="field">
+            <span>项目</span>
+            <select id="plan-project-input"></select>
+          </label>
+          <label class="field">
+            <span>模板</span>
+            <select id="plan-template-input"></select>
+          </label>
+          <label class="field">
+            <span>巡查员</span>
+            <select id="plan-inspector-input"></select>
+          </label>
+          <label class="field">
+            <span>计划日期</span>
+            <input id="plan-date-input" type="date">
+          </label>
+          <button class="primary-button" type="submit">生成任务</button>
+        </form>
+        <div id="plan-result" class="callout muted">
+          <p>这里显示任务操作结果。</p>
+        </div>
+        <div id="tasks-panel" class="stack-list"></div>
+      </article>
+
+      <article class="card">
+        <header class="section-header">
+          <div>
+            <h2>问题台账</h2>
+            <p>只看问题标题、责任人、状态和最近的整改复查情况。</p>
+          </div>
+        </header>
+        <div id="issues-panel" class="stack-list"></div>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
